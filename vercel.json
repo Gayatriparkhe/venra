@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "index.html",
+          "admin.html",
+          "page.html",
+          "404.html",
+          "robots.txt",
+          "sitemap.xml",
+          "styles.css",
+          "admin.css",
+          "script.js",
+          "admin.js",
+          "cms-data.json",
+          "cms-core.js",
+          "cms-store.js",
+          "venra-logo.jpg",
+          "hero-studio.jpg",
+          "portfolio-web.jpg",
+          "portfolio-uiux.jpg",
+          "portfolio-graphics.jpg",
+          "portfolio-ebook.jpg"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/server.js" }
+  ]
+}

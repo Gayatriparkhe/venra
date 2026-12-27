@@ -2,8 +2,8 @@
    VENRA — Interactive Studio Script (Compact Cream, Chocolate & Spotify Theme)
    ========================================================================== */
 
-const STUDIO_EMAIL = 'venradigital@gmail.com';
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${STUDIO_EMAIL}`;
+let STUDIO_EMAIL = 'venradigital@gmail.com';
+let FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${STUDIO_EMAIL}`;
 const USD_RATE = 84;
 
 const appState = {
@@ -26,7 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initPortfolio();
   initLogoModal();
   initBriefModal();
+  initFaqAccordion();
   initBackToTop();
+  initCmsHydration();
 });
 
 /* --------------------------------------------------------------------------
@@ -405,6 +407,7 @@ function initEstimator() {
       portfolio: 6999, landing: 7999, social: 9999, automation: 11999, maintenance: 3499
     }
   };
+  window.__venraRatesInr = ratesInr;
 
   const daysMap = {
     web: 7, app: 12, uiux: 5, graphics: 4, ebook: 6,
@@ -448,6 +451,7 @@ function initEstimator() {
   }
 
   updateEstimatorDisplay = calculate;
+  window.__venraRecalcEstimator = calculate;
 
   checks.forEach((c) => c.addEventListener('change', calculate));
   audienceSelect.addEventListener('change', calculate);
@@ -558,8 +562,9 @@ function initPortfolio() {
   });
 
   reqBtn?.addEventListener('click', () => {
+    const titleForBrief = document.getElementById('pmTitle')?.textContent || activeProjectTitle;
     closeModal();
-    openBriefModal({ notes: `Inspired by VENRA project: "${activeProjectTitle}".` });
+    openBriefModal({ notes: `Inspired by VENRA project: "${titleForBrief}".` });
   });
 }
 
@@ -641,25 +646,30 @@ function initBriefModal() {
     modal?.setAttribute('aria-hidden', 'true');
   }
 
-  document.querySelectorAll('[data-open-brief]').forEach((btn) => {
-    btn.addEventListener('click', () => openBriefModal({ track: btn.dataset.openBrief }));
-  });
-
-  document.querySelectorAll('[data-book-service]').forEach((btn) => {
-    btn.addEventListener('click', () => openBriefModal({ service: btn.dataset.bookService }));
-  });
-
-  document.querySelectorAll('[data-open-brief-tier]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+  document.addEventListener('click', (e) => {
+    const bookBtn = e.target.closest('[data-book-service]');
+    if (bookBtn) {
+      openBriefModal({ service: bookBtn.dataset.bookService });
+      return;
+    }
+    const briefBtn = e.target.closest('[data-open-brief]');
+    if (briefBtn) {
+      openBriefModal({ track: briefBtn.dataset.openBrief });
+      return;
+    }
+    const tierBtn = e.target.closest('[data-open-brief-tier]');
+    if (tierBtn) {
       const mode = appState.pricingMode;
-      const tier = btn.dataset.openBriefTier;
+      const tier = tierBtn.dataset.openBriefTier;
+      const dynamicAmounts = window.__venraTierAmounts?.[tier];
       const tierAmounts = {
         'Single Craft Sprint': { student: '₹2,499 ($29)', pro: '₹6,999 ($84)' },
         'Brand + Digital Launch': { student: '₹8,999 ($107)', pro: '₹17,999 ($214)' },
         'Full VENRA Suite': { student: '₹14,999 ($179)', pro: '₹24,999 ($299)' }
       };
-      openBriefModal({ track: mode, budget: `${tier} — ${tierAmounts[tier]?.[mode] || ''}` });
-    });
+      const picked = dynamicAmounts?.[mode] || tierAmounts[tier]?.[mode] || '';
+      openBriefModal({ track: mode, budget: `${tier} — ${picked}` });
+    }
   });
 
   closeBtn?.addEventListener('click', closeModal);
@@ -677,6 +687,12 @@ function initBriefModal() {
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const gotchaVal = document.getElementById('clientGotcha')?.value.trim() || '';
+    if (gotchaVal) {
+      form.hidden = true;
+      successBox.hidden = false;
+      return;
+    }
     const name = document.getElementById('clientName').value.trim();
     const email = document.getElementById('clientEmail').value.trim();
     const trackLabel = trackEl.value === 'student' ? 'Student' : 'Professional';
@@ -707,31 +723,52 @@ function initBriefModal() {
       submitBtn.textContent = `Sending to ${STUDIO_EMAIL}...`;
     }
 
+    // Save inquiry to VENRA CMS database + send via FormSubmit in parallel
+    let savedToCms = false;
     let deliveredViaFormSubmit = false;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 6000);
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          _replyto: email,
-          _subject: subject,
-          track: trackLabel,
-          service,
-          budget,
-          requirements: notes,
-          _template: 'table'
+      const [cmsRes, formRes] = await Promise.allSettled([
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            track: trackLabel,
+            service,
+            budget,
+            requirements: notes,
+            _gotcha: gotchaVal
+          })
         }),
-        signal: controller.signal
-      });
-      if (res.ok) {
-        const data = await res.json().catch(() => ({}));
+        fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            _subject: subject,
+            track: trackLabel,
+            service,
+            budget,
+            requirements: notes,
+            _template: 'table'
+          }),
+          signal: controller.signal
+        })
+      ]);
+
+      if (cmsRes.status === 'fulfilled' && cmsRes.value.ok) {
+        savedToCms = true;
+      }
+      if (formRes.status === 'fulfilled' && formRes.value.ok) {
+        const data = await formRes.value.json().catch(() => ({}));
         deliveredViaFormSubmit = data.success !== 'false' && data.success !== false;
       }
     } catch {
@@ -744,9 +781,11 @@ function initBriefModal() {
       }
     }
 
-    if (deliveredViaFormSubmit) {
+    if (deliveredViaFormSubmit || savedToCms) {
       if (successTitle) successTitle.textContent = `Brief Sent to ${STUDIO_EMAIL}!`;
-      successMsg.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! Your <strong>${escapeHtml(service)}</strong> query has been sent directly to <strong>${STUDIO_EMAIL}</strong>. (Note: on your first live submission, check ${STUDIO_EMAIL} once to confirm FormSubmit activation.)`;
+      successMsg.innerHTML = deliveredViaFormSubmit
+        ? `Thank you, <strong>${escapeHtml(name)}</strong>! Your <strong>${escapeHtml(service)}</strong> query has been sent directly to <strong>${STUDIO_EMAIL}</strong>.`
+        : `Thank you, <strong>${escapeHtml(name)}</strong>! Your <strong>${escapeHtml(service)}</strong> brief was saved to the VENRA Studio desk. Click below if you also want to email ${STUDIO_EMAIL} directly.`;
     } else {
       if (successTitle) successTitle.textContent = `Ready to Send to ${STUDIO_EMAIL}!`;
       successMsg.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! Click below to send your formatted <strong>${escapeHtml(service)}</strong> brief directly to <strong>${STUDIO_EMAIL}</strong>.`;
@@ -785,8 +824,28 @@ function escapeHtml(str) {
 }
 
 /* --------------------------------------------------------------------------
-   11. Back To Top
+   11. FAQ Accordion & Back To Top
    -------------------------------------------------------------------------- */
+function initFaqAccordion() {
+  const list = document.getElementById('faqList');
+  if (!list) return;
+  const items = list.querySelectorAll('.faq-item');
+  items.forEach((item) => {
+    const btn = item.querySelector('.faq-q');
+    btn?.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
+      items.forEach((el) => {
+        el.classList.remove('is-open');
+        el.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}
+
 function initBackToTop() {
   const btn = document.getElementById('backToTop');
   if (!btn) return;
@@ -796,4 +855,356 @@ function initBackToTop() {
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+}
+
+/* --------------------------------------------------------------------------
+   12. Dynamic CMS Hydration (/api/content with static HTML fallback)
+   -------------------------------------------------------------------------- */
+function resolveCmsAsset(url) {
+  if (!url) return '';
+  if (/^https?:\/\//i.test(url) || url.startsWith('/')) return url;
+  return '/' + url.replace(/^\.?\//, '');
+}
+
+function initCmsHydration() {
+  fetch('/api/content', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || typeof data !== 'object') return;
+      applyVenraCms(data);
+    })
+    .catch(() => {
+      // Static HTML fallback remains active if opened without Node server
+    });
+}
+
+function applyVenraCms(data) {
+  const s = data.settings || {};
+  if (s.siteTitle) document.title = s.siteTitle;
+  if (s.metaDescription) {
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', s.metaDescription);
+  }
+  if (s.faviconUrl) {
+    const fav = document.getElementById('cmsFavicon');
+    if (fav) fav.href = resolveCmsAsset(s.faviconUrl);
+  }
+  if (s.logoUrl) {
+    ['cmsHeaderLogoImg', 'cmsFooterLogoImg', 'cmsModalLogoImg'].forEach((id) => {
+      const img = document.getElementById(id);
+      if (img) img.src = resolveCmsAsset(s.logoUrl);
+    });
+  }
+  if (s.brandName) {
+    const h = document.getElementById('cmsHeaderBrandName');
+    const f = document.getElementById('cmsFooterBrandName');
+    if (h) h.textContent = s.brandName;
+    if (f) f.textContent = s.brandName;
+  }
+  if (s.brandSub) {
+    const h = document.getElementById('cmsHeaderBrandSub');
+    const f = document.getElementById('cmsFooterBrandSub');
+    if (h) h.textContent = s.brandSub;
+    if (f) f.textContent = s.brandSub;
+  }
+  if (s.headerStudentText) {
+    const el = document.getElementById('cmsHeaderStudentBtn');
+    if (el) el.textContent = s.headerStudentText;
+  }
+  if (s.headerProText) {
+    const el = document.getElementById('cmsHeaderProBtn');
+    if (el) el.textContent = s.headerProText;
+  }
+  if (s.studioEmail) {
+    STUDIO_EMAIL = s.studioEmail;
+    FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${STUDIO_EMAIL}`;
+    const fLink = document.getElementById('cmsFooterEmailLink');
+    const fCta = document.getElementById('cmsFooterEmailCta');
+    const fCtaTxt = document.getElementById('cmsFooterEmailCtaText');
+    const submitBtn = document.getElementById('briefSubmitBtn');
+    const lockBtn = document.getElementById('estLockBtn');
+    if (fLink) {
+      fLink.href = `mailto:${STUDIO_EMAIL}`;
+      fLink.textContent = STUDIO_EMAIL;
+    }
+    if (fCta) fCta.href = `mailto:${STUDIO_EMAIL}`;
+    if (fCtaTxt) fCtaTxt.textContent = STUDIO_EMAIL;
+    if (submitBtn) submitBtn.textContent = `Send Brief to ${STUDIO_EMAIL} →`;
+    if (lockBtn) lockBtn.textContent = `Send Estimate to ${STUDIO_EMAIL} →`;
+  }
+  if (s.copyrightText) {
+    const el = document.getElementById('cmsFooterCopyright');
+    if (el) el.textContent = s.copyrightText;
+  }
+  if (s.footerDisciplines) {
+    const el = document.getElementById('cmsFooterDisciplines');
+    if (el) el.textContent = s.footerDisciplines;
+  }
+
+  // Hero
+  const h = data.hero || {};
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && typeof val === 'string') el.textContent = val;
+  };
+  setText('cmsHeroEyebrow', h.eyebrow);
+  setText('cmsHeroPrimaryCta', h.primaryCtaText);
+  setText('cmsHeroSecondaryCta', h.secondaryCtaText);
+  setText('cmsHeroFloatTag', h.floatBadgeTag);
+  setText('cmsHeroFloatTitle', h.floatTitle);
+  setText('cmsHeroFloatSub', h.floatSub);
+  if (h.floatPillText) {
+    const el = document.getElementById('cmsHeroFloatPill');
+    if (el) el.textContent = h.floatPillText;
+  }
+  if (h.titlePrefix || h.titleHighlight) {
+    const titleEl = document.getElementById('cmsHeroTitle');
+    if (titleEl) {
+      titleEl.innerHTML = `${escapeHtml(h.titlePrefix || '')} <span class="green-accent hero-underline">${escapeHtml(h.titleHighlight || '')}</span> ${escapeHtml(h.titleSuffix || '')}`;
+    }
+  }
+  if (h.subtitle) setText('cmsHeroSubtitle', h.subtitle);
+  if (h.heroImageUrl) {
+    const heroImg = document.getElementById('cmsHeroImg');
+    if (heroImg) heroImg.src = resolveCmsAsset(h.heroImageUrl);
+  }
+  if (Array.isArray(h.quickServices)) {
+    const quickWrap = document.getElementById('heroQuickServices');
+    if (quickWrap) {
+      quickWrap.innerHTML = h.quickServices
+        .map((q) => `<button type="button" class="quick-pill" data-book-service="${escapeHtml(q.service)}">${escapeHtml(q.label)} <span>${escapeHtml(q.price)}</span></button>`)
+        .join('');
+    }
+  }
+  if (Array.isArray(h.trustStats)) {
+    const trustWrap = document.getElementById('heroTrustRow');
+    if (trustWrap) {
+      trustWrap.innerHTML = h.trustStats
+        .map((st, idx) => `${idx > 0 ? '<div class="trust-sep"></div>' : ''}<div class="trust-stat"><strong>${escapeHtml(st.value)}</strong><span>${escapeHtml(st.label)}</span></div>`)
+        .join('');
+    }
+  }
+
+  // Services Header & Cards + Estimator Sync
+  const ss = data.servicesSection || {};
+  setText('cmsServicesEyebrow', ss.eyebrow);
+  if (ss.titlePrefix || ss.titleHighlight) {
+    const el = document.getElementById('cmsServicesTitle');
+    if (el) el.innerHTML = `${escapeHtml(ss.titlePrefix || '')} <span class="green-accent">${escapeHtml(ss.titleHighlight || '')}</span>`;
+  }
+
+  if (Array.isArray(data.services) && data.services.length) {
+    const grid = document.getElementById('servicesGrid');
+    if (grid) {
+      grid.innerHTML = data.services
+        .map((svc) => {
+          if (svc.key && window.__venraRatesInr) {
+            window.__venraRatesInr.student[svc.key] = Number(svc.studentRateInr || 0);
+            window.__venraRatesInr.pro[svc.key] = Number(svc.proRateInr || 0);
+          }
+          if (svc.key) {
+            SERVICE_COPY[svc.key] = {
+              all: svc.bulletsAll || [],
+              student: svc.bulletsStudent || [],
+              pro: svc.bulletsPro || []
+            };
+          }
+          const activeList = (SERVICE_COPY[svc.key]?.[appState.audience] || svc.bulletsAll || [])
+            .map((li) => `<li>${escapeHtml(li)}</li>`)
+            .join('');
+          const fullClass = svc.fullWidth ? 'service-card-full' : (svc.wide ? 'service-card-wide' : '');
+          if (svc.fullWidth) {
+            return `
+              <article class="service-card ${fullClass} tilt-card reveal visible" data-service="${escapeHtml(svc.key)}">
+                <div class="maint-left">
+                  <span class="service-icon-box"><svg><use href="#${escapeHtml(svc.icon || 'icon-wrench')}"/></svg></span>
+                  <div>
+                    <div class="maint-title-row">
+                      <h3>${escapeHtml(svc.title)}</h3>
+                      <span class="service-badge">${escapeHtml(svc.badge)}</span>
+                    </div>
+                    <ul class="service-list maint-list">${activeList}</ul>
+                  </div>
+                </div>
+                <div class="card-footer maint-footer">
+                  <div class="price-tag">
+                    <small>${escapeHtml(svc.pricePeriod || 'Monthly')}</small>
+                    <strong class="service-price-val"
+                      data-inr-all="${escapeHtml(svc.priceInrAll)}"
+                      data-inr-student="${escapeHtml(svc.priceInrStudent)}"
+                      data-inr-pro="${escapeHtml(svc.priceInrPro)}"
+                      data-usd-all="${escapeHtml(svc.priceUsdAll)}"
+                      data-usd-student="${escapeHtml(svc.priceUsdStudent)}"
+                      data-usd-pro="${escapeHtml(svc.priceUsdPro)}">${escapeHtml(svc.priceInrAll)}</strong>
+                  </div>
+                  <button class="btn btn-spotify btn-sm" data-book-service="${escapeHtml(svc.bookingName || svc.title)}" type="button">${escapeHtml(svc.ctaText || 'Book Care →')}</button>
+                </div>
+              </article>`;
+          }
+          return `
+            <article class="service-card ${fullClass} tilt-card reveal visible" data-service="${escapeHtml(svc.key)}">
+              <div class="card-header">
+                <span class="service-icon-box"><svg><use href="#${escapeHtml(svc.icon || 'icon-globe')}"/></svg></span>
+                <span class="service-badge">${escapeHtml(svc.badge)}</span>
+              </div>
+              <h3>${escapeHtml(svc.title)}</h3>
+              <ul class="service-list">${activeList}</ul>
+              <div class="card-footer">
+                <div class="price-tag">
+                  <small>${escapeHtml(svc.pricePeriod || 'Starting')}</small>
+                  <strong class="service-price-val"
+                    data-inr-all="${escapeHtml(svc.priceInrAll)}"
+                    data-inr-student="${escapeHtml(svc.priceInrStudent)}"
+                    data-inr-pro="${escapeHtml(svc.priceInrPro)}"
+                    data-usd-all="${escapeHtml(svc.priceUsdAll)}"
+                    data-usd-student="${escapeHtml(svc.priceUsdStudent)}"
+                    data-usd-pro="${escapeHtml(svc.priceUsdPro)}">${escapeHtml(svc.priceInrAll)}</strong>
+                </div>
+                <button class="btn btn-outline-green btn-sm" data-book-service="${escapeHtml(svc.bookingName || svc.title)}" type="button">${escapeHtml(svc.ctaText || 'Book →')}</button>
+              </div>
+            </article>`;
+        })
+        .join('');
+      renderServicePrices();
+      initTiltCards();
+      window.__venraRecalcEstimator?.();
+    }
+  }
+
+  // Portfolio
+  const port = data.portfolio || {};
+  setText('cmsPortfolioEyebrow', port.eyebrow);
+  if (port.titlePrefix || port.titleHighlight) {
+    const el = document.getElementById('cmsPortfolioTitle');
+    if (el) el.innerHTML = `${escapeHtml(port.titlePrefix || '')} <span class="green-bright">${escapeHtml(port.titleHighlight || '')}</span>`;
+  }
+  if (Array.isArray(port.projects)) {
+    const portGrid = document.getElementById('portfolioGrid');
+    if (portGrid) {
+      port.projects.forEach((p) => {
+        PROJECT_DATA[p.id] = {
+          image: resolveCmsAsset(p.imageUrl),
+          tag: p.tag,
+          title: p.title,
+          desc: p.desc,
+          specs: p.specs || []
+        };
+      });
+      portGrid.innerHTML = port.projects
+        .map(
+          (p) => `
+          <article class="portfolio-card reveal visible" data-category="${escapeHtml(p.category)}" data-project="${escapeHtml(p.id)}">
+            <div class="portfolio-thumb">
+              <img src="${escapeHtml(resolveCmsAsset(p.imageUrl))}" alt="${escapeHtml(p.title)}" />
+              <span class="portfolio-cat">${escapeHtml(p.categoryLabel)}</span>
+            </div>
+            <div class="portfolio-info">
+              <h4>${escapeHtml(p.title)}</h4>
+              <p>${escapeHtml(p.summary)}</p>
+            </div>
+          </article>`
+        )
+        .join('');
+      portGrid.querySelectorAll('.portfolio-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const d = PROJECT_DATA[card.dataset.project];
+          const modal = document.getElementById('projectModal');
+          if (!d || !modal) return;
+          document.getElementById('pmImage').src = d.image;
+          document.getElementById('pmTag').textContent = d.tag;
+          document.getElementById('pmTitle').textContent = d.title;
+          document.getElementById('pmDesc').textContent = d.desc;
+          document.getElementById('pmSpecs').innerHTML = d.specs.map((x) => `<span>${escapeHtml(x)}</span>`).join('');
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+        });
+      });
+    }
+  }
+
+  // Pricing Tiers
+  const pr = data.pricing || {};
+  setText('cmsPricingEyebrow', pr.eyebrow);
+  if (pr.titlePrefix || pr.titleHighlight) {
+    const el = document.getElementById('cmsPricingTitle');
+    if (el) el.innerHTML = `${escapeHtml(pr.titlePrefix || '')} <span class="green-accent">${escapeHtml(pr.titleHighlight || '')}</span>`;
+  }
+  setText('cmsPricingDesc', pr.description);
+
+  if (Array.isArray(pr.tiers) && pr.tiers.length) {
+    const tierAmounts = {};
+    const pricingGrid = document.getElementById('pricingGrid');
+    if (pricingGrid) {
+      pricingGrid.innerHTML = pr.tiers
+        .map((t) => {
+          tierAmounts[t.title] = {
+            student: `${t.inrStudent} (${t.usdStudent})`,
+            pro: `${t.inrPro} (${t.usdPro})`
+          };
+          return `
+            <div class="pricing-card ${t.featured ? 'pricing-featured' : ''} reveal visible">
+              ${t.featured && t.ribbonText ? `<div class="featured-ribbon">${escapeHtml(t.ribbonText)}</div>` : ''}
+              <span class="plan-badge">${escapeHtml(t.badge)}</span>
+              <h3>${escapeHtml(t.title)}</h3>
+              <div class="plan-price">
+                <span class="amount" data-inr-student="${escapeHtml(t.inrStudent)}" data-inr-pro="${escapeHtml(t.inrPro)}" data-usd-student="${escapeHtml(t.usdStudent)}" data-usd-pro="${escapeHtml(t.usdPro)}">${escapeHtml(t.inrStudent)}</span>
+                <span class="period">${escapeHtml(t.period)}</span>
+              </div>
+              <small class="usd-equiv" data-inr-student="Approx. ${escapeHtml(t.usdStudent)} USD • Flexible" data-inr-pro="Approx. ${escapeHtml(t.usdPro)} USD • Flexible" data-usd-student="Approx. ${escapeHtml(t.inrStudent)} INR • Flexible" data-usd-pro="Approx. ${escapeHtml(t.inrPro)} INR • Flexible">Approx. ${escapeHtml(t.usdStudent)} USD • Flexible</small>
+              <ul class="plan-features">${(t.features || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+              <button class="btn ${t.featured ? 'btn-spotify' : 'btn-outline-green'} btn-full" data-open-brief-tier="${escapeHtml(t.title)}" type="button">${escapeHtml(t.buttonText)}</button>
+            </div>`;
+        })
+        .join('');
+      window.__venraTierAmounts = tierAmounts;
+      renderPricingCards();
+    }
+  }
+
+  // Custom Published Pages in Navbar, Mobile Drawer & Footer (before Admin Login)
+  if (Array.isArray(data.pages)) {
+    const navPages = data.pages.filter((p) => p.published !== false && p.showInNavbar);
+    const primaryNav = document.getElementById('primaryNav');
+    if (primaryNav) {
+      primaryNav.querySelectorAll('.js-custom-nav-link').forEach((n) => n.remove());
+      navPages.forEach((p) => {
+        const a = document.createElement('a');
+        a.href = `/page/${encodeURIComponent(p.slug)}`;
+        a.textContent = p.navLabel || p.title;
+        a.className = 'js-custom-nav-link';
+        primaryNav.appendChild(a);
+      });
+    }
+
+    const drawer = document.getElementById('mobileDrawer');
+    const drawerBtn = drawer?.querySelector('.btn');
+    if (drawer && drawerBtn) {
+      drawer.querySelectorAll('.js-custom-nav-link').forEach((n) => n.remove());
+      navPages.forEach((p) => {
+        const a = document.createElement('a');
+        a.href = `/page/${encodeURIComponent(p.slug)}`;
+        a.textContent = p.navLabel || p.title;
+        a.className = 'js-custom-nav-link';
+        drawer.insertBefore(a, drawerBtn);
+      });
+    }
+
+    const footerLinks = document.getElementById('footerLinks');
+    const adminLink = document.getElementById('footerAdminLink');
+    const footerPages = data.pages.filter((p) => p.published !== false && p.showInFooter !== false);
+    if (footerLinks) {
+      footerLinks.querySelectorAll('.js-custom-nav-link').forEach((n) => n.remove());
+      footerPages.forEach((p) => {
+        const a = document.createElement('a');
+        a.href = `/page/${encodeURIComponent(p.slug)}`;
+        a.textContent = p.navLabel || p.title;
+        a.className = 'js-custom-nav-link';
+        if (adminLink) {
+          footerLinks.insertBefore(a, adminLink);
+        } else {
+          footerLinks.appendChild(a);
+        }
+      });
+    }
+  }
 }

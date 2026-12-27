@@ -1,0 +1,516 @@
+{
+  "settings": {
+    "brandName": "VENRA",
+    "brandSub": "DIGITAL STUDIO",
+    "siteTitle": "VENRA — Digital Studio | Web, App, UI/UX, Graphics & E-Books",
+    "metaDescription": "VENRA is a digital freelancing studio crafting Web Development, Mobile Apps, UI/UX Design, Graphics Designing, and Digital E-Books for Students and Professionals.",
+    "logoUrl": "venra-logo.jpg",
+    "faviconUrl": "venra-logo.jpg",
+    "studioEmail": "venradigital@gmail.com",
+    "headerStudentText": "Student",
+    "headerProText": "Start Project →",
+    "copyrightText": "© 2026 VENRA Digital Studio",
+    "footerDisciplines": "Web • Portfolio • Landing Page • App • UI/UX • Graphic • E-Book • Social • Automation • Maintenance"
+  },
+  "hero": {
+    "eyebrow": "48H KICKOFF • OPEN FOR PROJECTS",
+    "titlePrefix": "Design & Code",
+    "titleHighlight": "Built to Win",
+    "titleSuffix": "Clients.",
+    "subtitle": "VENRA crafts launch-ready Websites, Landing Pages & Portfolios, Apps, UI/UX, Graphic Designing, E-Books, Social Media, Business Automation & Maintenance.",
+    "primaryCtaText": "Start a Project →",
+    "secondaryCtaText": "See Created Works",
+    "heroImageUrl": "hero-studio.jpg?v=4",
+    "floatPillText": "48h Concept Preview",
+    "floatBadgeTag": "VENRA ATELIER",
+    "floatTitle": "100% Custom Client Craft",
+    "floatSub": "Students & Brands Worldwide",
+    "quickServices": [
+      { "label": "Web", "service": "Web Development", "price": "₹5,999+" },
+      { "label": "Portfolio", "service": "Portfolio Website", "price": "₹2,499+" },
+      { "label": "Landing Page", "service": "Landing Page", "price": "₹2,999+" },
+      { "label": "App", "service": "App Development", "price": "₹9,999+" },
+      { "label": "Graphic", "service": "Graphic Designing", "price": "₹1,499+" },
+      { "label": "Automation", "service": "Business Automation", "price": "₹3,999+" }
+    ],
+    "trustStats": [
+      { "value": "240+", "label": "Projects Shipped" },
+      { "value": "4.98 / 5", "label": "Client Score" },
+      { "value": "INR & USD", "label": "Flexible Scope" }
+    ]
+  },
+  "servicesSection": {
+    "eyebrow": "ALL 10 STUDIO SERVICES",
+    "titlePrefix": "Complete Digital Craft for",
+    "titleHighlight": "Students & Pros"
+  },
+  "services": [
+    {
+      "key": "web",
+      "icon": "icon-globe",
+      "badge": "Websites & SaaS",
+      "title": "Web Development",
+      "bookingName": "Web Development",
+      "ctaText": "Book →",
+      "studentRateInr": 5999,
+      "proRateInr": 14999,
+      "days": 7,
+      "pricePeriod": "Starting",
+      "bulletsAll": [
+        "Responsive business sites & e-commerce stores",
+        "Student portfolios & full-stack capstone apps"
+      ],
+      "bulletsStudent": [
+        "Standout portfolio & resume websites",
+        "Full-stack capstone & hackathon builds"
+      ],
+      "bulletsPro": [
+        "High-converting brand flagships & stores",
+        "Custom SaaS dashboards & SEO speed"
+      ],
+      "priceInrAll": "₹5,999 / ₹14,999",
+      "priceInrStudent": "₹5,999",
+      "priceInrPro": "₹14,999",
+      "priceUsdAll": "$72 / $179",
+      "priceUsdStudent": "$72",
+      "priceUsdPro": "$179"
+    },
+    {
+      "key": "app",
+      "icon": "icon-phone",
+      "badge": "iOS & Android",
+      "title": "App Development",
+      "bookingName": "App Development",
+      "ctaText": "Book →",
+      "studentRateInr": 9999,
+      "proRateInr": 24999,
+      "days": 12,
+      "pricePeriod": "Starting",
+      "bulletsAll": [
+        "Cross-platform Flutter & React Native mobile apps",
+        "Hackathon, thesis MVPs & startup launches"
+      ],
+      "bulletsStudent": [
+        "University capstone & demo mobile apps",
+        "Clean documented Flutter / React Native code"
+      ],
+      "bulletsPro": [
+        "Production iOS & Android store releases",
+        "Auth, real-time sync & payment flows"
+      ],
+      "priceInrAll": "₹9,999 / ₹24,999",
+      "priceInrStudent": "₹9,999",
+      "priceInrPro": "₹24,999",
+      "priceUsdAll": "$119 / $299",
+      "priceUsdStudent": "$119",
+      "priceUsdPro": "$299"
+    },
+    {
+      "key": "uiux",
+      "icon": "icon-layers",
+      "badge": "Figma Systems",
+      "title": "UI/UX Development",
+      "bookingName": "UI/UX Development",
+      "ctaText": "Book →",
+      "studentRateInr": 3999,
+      "proRateInr": 9999,
+      "days": 5,
+      "pricePeriod": "Starting",
+      "bulletsAll": [
+        "Wireframes, clickable prototypes & design tokens",
+        "Case studies & SaaS usability redesigns"
+      ],
+      "bulletsStudent": [
+        "Portfolio-ready UX case studies",
+        "Clickable Figma mobile & web flows"
+      ],
+      "bulletsPro": [
+        "Multi-theme Figma design systems",
+        "Conversion UX audits & dev handoff"
+      ],
+      "priceInrAll": "₹3,999 / ₹9,999",
+      "priceInrStudent": "₹3,999",
+      "priceInrPro": "₹9,999",
+      "priceUsdAll": "$48 / $119",
+      "priceUsdStudent": "$48",
+      "priceUsdPro": "$119"
+    },
+    {
+      "key": "graphics",
+      "icon": "icon-palette",
+      "badge": "Logo • Brand • Design",
+      "title": "Graphic Designing",
+      "bookingName": "Graphic Designing",
+      "ctaText": "Book →",
+      "studentRateInr": 1499,
+      "proRateInr": 4999,
+      "days": 4,
+      "pricePeriod": "Starting",
+      "bulletsAll": [
+        "Logo Design, Brand Identity & Visual Design",
+        "Posters, Packaging, Business Cards & Social Kits"
+      ],
+      "bulletsStudent": [
+        "Club Logos, Brand Kits & Poster Design",
+        "Visual Resumes & Social Media Design"
+      ],
+      "bulletsPro": [
+        "Custom Logo, Brand Identity & Design System",
+        "Packaging, Print Posters & Campaign Creatives"
+      ],
+      "priceInrAll": "₹1,499 / ₹4,999",
+      "priceInrStudent": "₹1,499",
+      "priceInrPro": "₹4,999",
+      "priceUsdAll": "$18 / $59",
+      "priceUsdStudent": "$18",
+      "priceUsdPro": "$59"
+    },
+    {
+      "key": "ebook",
+      "icon": "icon-book",
+      "badge": "PDF & Kindle",
+      "title": "E-Book Creation (Digital)",
+      "bookingName": "E-Book Creation (Digital)",
+      "ctaText": "Book →",
+      "studentRateInr": 1999,
+      "proRateInr": 5999,
+      "days": 6,
+      "pricePeriod": "Starting",
+      "wide": true,
+      "bulletsAll": [
+        "Interactive hyperlinked PDFs, EPUB & Amazon KDP",
+        "Custom cover design, study guides & workbooks"
+      ],
+      "bulletsStudent": [
+        "Study guides, formatted theses & notes",
+        "Hyperlinked contents & custom cover"
+      ],
+      "bulletsPro": [
+        "Kindle KDP, EPUB & lead-magnet books",
+        "Editorial typography & launch mockups"
+      ],
+      "priceInrAll": "₹1,999 / ₹5,999",
+      "priceInrStudent": "₹1,999",
+      "priceInrPro": "₹5,999",
+      "priceUsdAll": "$24 / $72",
+      "priceUsdStudent": "$24",
+      "priceUsdPro": "$72"
+    },
+    {
+      "key": "portfolio",
+      "icon": "icon-user",
+      "badge": "Personal Brand",
+      "title": "Portfolio Websites",
+      "bookingName": "Portfolio Website",
+      "ctaText": "Book →",
+      "studentRateInr": 2499,
+      "proRateInr": 6999,
+      "days": 4,
+      "pricePeriod": "Starting",
+      "bulletsAll": [
+        "Personal CV, case studies & custom domain ready",
+        "Interactive work gallery & recruiter contact links"
+      ],
+      "bulletsStudent": [
+        "Standout internship & placement portfolio site",
+        "Resume download, project previews & clean SEO"
+      ],
+      "bulletsPro": [
+        "Executive & consultant personal brand website",
+        "Case study layouts, booking & custom domain"
+      ],
+      "priceInrAll": "₹2,499 / ₹6,999",
+      "priceInrStudent": "₹2,499",
+      "priceInrPro": "₹6,999",
+      "priceUsdAll": "$29 / $84",
+      "priceUsdStudent": "$29",
+      "priceUsdPro": "$84"
+    },
+    {
+      "key": "landing",
+      "icon": "icon-rocket",
+      "badge": "High Conversion",
+      "title": "Landing Pages",
+      "bookingName": "Landing Page",
+      "ctaText": "Book →",
+      "studentRateInr": 2999,
+      "proRateInr": 7999,
+      "days": 4,
+      "pricePeriod": "Starting",
+      "bulletsAll": [
+        "Focused single-page product or campaign site",
+        "Fast load speed, lead capture & clear CTAs"
+      ],
+      "bulletsStudent": [
+        "Hackathon, club event or showcase landing page",
+        "Clean responsive layout with signup form"
+      ],
+      "bulletsPro": [
+        "Conversion-focused SaaS or product launch page",
+        "Speed-optimized sections, tracking & lead capture"
+      ],
+      "priceInrAll": "₹2,999 / ₹7,999",
+      "priceInrStudent": "₹2,999",
+      "priceInrPro": "₹7,999",
+      "priceUsdAll": "$36 / $95",
+      "priceUsdStudent": "$36",
+      "priceUsdPro": "$95"
+    },
+    {
+      "key": "social",
+      "icon": "icon-share",
+      "badge": "Growth & Content",
+      "title": "Social Media Management",
+      "bookingName": "Social Media Management",
+      "ctaText": "Book →",
+      "studentRateInr": 3999,
+      "proRateInr": 9999,
+      "days": 5,
+      "pricePeriod": "Monthly",
+      "bulletsAll": [
+        "Content calendar, reels/carousels & post captions",
+        "Brand consistency & audience growth strategy"
+      ],
+      "bulletsStudent": [
+        "Creator & campus club monthly feed kit",
+        "Consistent templates, captions & hashtag sets"
+      ],
+      "bulletsPro": [
+        "Full brand calendar, reels/carousel creatives",
+        "Monthly analytics, scheduling & growth strategy"
+      ],
+      "priceInrAll": "₹3,999/mo / ₹9,999/mo",
+      "priceInrStudent": "₹3,999/mo",
+      "priceInrPro": "₹9,999/mo",
+      "priceUsdAll": "$48/mo / $119/mo",
+      "priceUsdStudent": "$48/mo",
+      "priceUsdPro": "$119/mo"
+    },
+    {
+      "key": "automation",
+      "icon": "icon-cpu",
+      "badge": "Workflows & CRM",
+      "title": "Business Automation",
+      "bookingName": "Business Automation",
+      "ctaText": "Book →",
+      "studentRateInr": 3999,
+      "proRateInr": 11999,
+      "days": 6,
+      "pricePeriod": "Starting",
+      "bulletsAll": [
+        "CRM, WhatsApp/email alerts & form pipelines",
+        "Automated lead capture & zero-manual syncing"
+      ],
+      "bulletsStudent": [
+        "Automated club forms, sheets & email alerts",
+        "Smart booking & notification workflows"
+      ],
+      "bulletsPro": [
+        "End-to-end CRM, WhatsApp/email & invoice flows",
+        "Lead routing, Zapier/Make & API integrations"
+      ],
+      "priceInrAll": "₹3,999 / ₹11,999",
+      "priceInrStudent": "₹3,999",
+      "priceInrPro": "₹11,999",
+      "priceUsdAll": "$48 / $143",
+      "priceUsdStudent": "$48",
+      "priceUsdPro": "$143"
+    },
+    {
+      "key": "maintenance",
+      "icon": "icon-wrench",
+      "badge": "Ongoing Care",
+      "title": "Website Maintenance",
+      "bookingName": "Website Maintenance",
+      "ctaText": "Book Care →",
+      "studentRateInr": 1499,
+      "proRateInr": 3499,
+      "days": 2,
+      "pricePeriod": "Monthly",
+      "fullWidth": true,
+      "bulletsAll": [
+        "Monthly backups, security patches & speed tuning",
+        "Content updates, bug fixes & uptime monitoring"
+      ],
+      "bulletsStudent": [
+        "Ongoing portfolio updates & hosting care",
+        "Quick bug fixes & layout tweaks anytime"
+      ],
+      "bulletsPro": [
+        "Priority backups, security & speed optimization",
+        "Regular content edits, SEO checks & uptime care"
+      ],
+      "priceInrAll": "₹1,499/mo / ₹3,499/mo",
+      "priceInrStudent": "₹1,499/mo",
+      "priceInrPro": "₹3,499/mo",
+      "priceUsdAll": "$18/mo / $42/mo",
+      "priceUsdStudent": "$18/mo",
+      "priceUsdPro": "$42/mo"
+    }
+  ],
+  "portfolio": {
+    "eyebrow": "CREATED WORKS",
+    "titlePrefix": "Projects Built by",
+    "titleHighlight": "VENRA",
+    "projects": [
+      {
+        "id": "aurelia",
+        "category": "web-app",
+        "categoryLabel": "Web Development",
+        "imageUrl": "portfolio-web.jpg?v=4",
+        "tag": "Web Development • E-Commerce",
+        "title": "Verdant & Root E-Commerce Storefront",
+        "summary": "Responsive online fruit & grocery store with live search, category filter & cart flow.",
+        "desc": "Built an end-to-end online fruit & organic grocery storefront with live search, category filtering, responsive tablet layout, and quick-add cart flows.",
+        "specs": ["Responsive Web App", "Search & Cart Flow", "Mobile & Tablet Ready", "Fast Checkout"]
+      },
+      {
+        "id": "scholarhub",
+        "category": "uiux",
+        "categoryLabel": "App & UI/UX",
+        "imageUrl": "portfolio-uiux.jpg?v=4",
+        "tag": "App Development & UI/UX • Student",
+        "title": "ScholarHub Study Planner App",
+        "summary": "Student mobile app with daily progress rings, subject schedules & clean component system.",
+        "desc": "Designed and prototyped a student study companion app featuring daily progress rings, subject schedules, and modular mobile screens.",
+        "specs": ["Mobile App UI/UX", "Figma Component Kit", "Progress Tracking", "10-Day Sprint"]
+      },
+      {
+        "id": "prism",
+        "category": "graphics",
+        "categoryLabel": "Graphic Designing",
+        "imageUrl": "portfolio-graphics.jpg?v=5",
+        "tag": "Graphic Designing • Logo, Brand & Design",
+        "title": "Kova Logo, Brand & Visual Design",
+        "summary": "Logo, Brand Identity, Business Cards, Poster Design & Social Media Design deliverables.",
+        "desc": "Crafted complete Graphic Designing deliverables: custom Logo construction, Brand Identity cards, framed Poster Design, and Social Media visual templates.",
+        "specs": ["Logo Design", "Brand Identity", "Poster Design", "Social Media Kit"]
+      },
+      {
+        "id": "playbook",
+        "category": "ebook",
+        "categoryLabel": "Digital E-Book",
+        "imageUrl": "portfolio-ebook.jpg?v=5",
+        "tag": "E-Book Creation (Digital)",
+        "title": "The Modern Playbook (Digital E-Book)",
+        "summary": "Custom 3D e-book cover, formatted two-column tablet pages, charts & interactive PDF/EPUB.",
+        "desc": "Designed and formatted a full digital e-book with custom 3D cover art, two-column tablet chapter layouts, data charts, and clickable PDF/EPUB export.",
+        "specs": ["Custom Book Cover", "Interactive PDF", "Kindle EPUB", "Editorial Layout"]
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "TRANSPARENT PRICING",
+    "titlePrefix": "Simple Plans,",
+    "titleHighlight": "Flexible by Scope",
+    "description": "Students: up to ₹10k–₹15k • Professionals: up to ₹20k–₹25k. Final pricing adjusts based on your exact requirements.",
+    "tiers": [
+      {
+        "badge": "Essential",
+        "title": "Single Craft Sprint",
+        "period": "/ starting",
+        "inrStudent": "₹2,499",
+        "inrPro": "₹6,999",
+        "usdStudent": "$29",
+        "usdPro": "$84",
+        "features": [
+          "1 Core Service + 2 Revisions",
+          "Full Source Files Included"
+        ],
+        "buttonText": "Select Essential →",
+        "featured": false,
+        "ribbonText": ""
+      },
+      {
+        "badge": "Signature",
+        "title": "Brand + Digital Launch",
+        "period": "/ package",
+        "inrStudent": "₹8,999",
+        "inrPro": "₹17,999",
+        "usdStudent": "$107",
+        "usdPro": "$214",
+        "features": [
+          "Web/App + UI/UX + Logo Kit",
+          "4 Revisions + Launch Support"
+        ],
+        "buttonText": "Choose Signature →",
+        "featured": true,
+        "ribbonText": "POPULAR"
+      },
+      {
+        "badge": "Complete Suite",
+        "title": "Full VENRA Suite",
+        "period": "/ full suite",
+        "inrStudent": "₹14,999",
+        "inrPro": "₹24,999",
+        "usdStudent": "$179",
+        "usdPro": "$299",
+        "features": [
+          "Web + App + Graphics + E-Book",
+          "30-Day Post-Launch Care"
+        ],
+        "buttonText": "Commission Suite →",
+        "featured": false,
+        "ribbonText": ""
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "process-guide",
+      "slug": "process-guide",
+      "title": "How VENRA Works",
+      "navLabel": "Process",
+      "showInNavbar": false,
+      "showInFooter": true,
+      "published": true,
+      "subtitle": "From 48-hour concept preview to final source handoff across all 10 studio disciplines.",
+      "imageUrl": "hero-studio.jpg",
+      "content": "### 1. Send Your Brief\nShare your goal, Student or Professional track, and deadline using our project form.\n\n### 2. 48-Hour Concept Preview\nWithin 48 hours we deliver an initial wireframe, moodboard, or visual prototype so you can validate direction early.\n\n### 3. Build, Refine & Ship\n- Clean milestone updates and organized revisions\n- Full source files, Figma libraries, and deployment support included\n- Direct ongoing maintenance & business automation options",
+      "ctaText": "Start Project Brief",
+      "ctaUrl": "/#pricing"
+    },
+    {
+      "id": "privacy-policy",
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "navLabel": "Privacy",
+      "showInNavbar": false,
+      "showInFooter": true,
+      "published": true,
+      "subtitle": "How VENRA Digital Studio handles project inquiries and client information.",
+      "imageUrl": "",
+      "content": "### Information We Collect\nWhen you submit a project brief, we collect your name, email address, selected service, approximate budget, and project notes solely to respond and prepare a quotation.\n\n### How We Use Your Data\n- Respond to project inquiries and send quotes\n- Coordinate deliverables, revisions, and support\n- Never sold, rented, or shared with third-party marketers\n\n### Contact\nFor any privacy request or data deletion, email venradigital@gmail.com.",
+      "ctaText": "Contact Studio",
+      "ctaUrl": "mailto:venradigital@gmail.com"
+    },
+    {
+      "id": "terms",
+      "slug": "terms",
+      "title": "Terms & Conditions",
+      "navLabel": "Terms",
+      "showInNavbar": false,
+      "showInFooter": true,
+      "published": true,
+      "subtitle": "Clear project terms, ownership, payment milestones, and revision policy.",
+      "imageUrl": "",
+      "content": "### Payment Terms\nProjects begin after a 50% kickoff deposit. The remaining 50% balance is due upon final approval and before final source file handover.\n\n### Scope & Revisions\n- Essential plans include 2 rounds of revisions\n- Signature & Full Suite bundles include 4 rounds of revisions\n- Additional revisions or out-of-scope features are quoted upfront before work starts\n\n### Ownership\nUpon full payment, clients receive full rights to the custom deliverables created specifically for their project.",
+      "ctaText": "View Pricing",
+      "ctaUrl": "/#pricing"
+    },
+    {
+      "id": "refund-delivery-policy",
+      "slug": "refund-delivery-policy",
+      "title": "Refund, Cancellation & Delivery Policy",
+      "navLabel": "Policies",
+      "showInNavbar": false,
+      "showInFooter": true,
+      "published": true,
+      "subtitle": "Transparent expectations for timelines, cancellations, refunds, and post-launch support.",
+      "imageUrl": "",
+      "content": "### Delivery Policy\nEstimated delivery timelines (typically 4–14 days depending on scope) are shared in your quote before kickoff. Delays in client feedback or asset sharing may shift final delivery dates.\n\n### Cancellation & Refunds\n- Before kickoff work begins: full deposit refund\n- After concept preview or active development begins: refunds are prorated based on completed milestones\n- After final handover and approval: completed custom work is non-refundable\n\n### Support Policy\nFull VENRA Suite includes 30 days of post-launch bug-fix support. Ongoing edits and backups are available via our monthly Website Maintenance plan.",
+      "ctaText": "Start a Brief",
+      "ctaUrl": "/#pricing"
+    }
+  ]
+}

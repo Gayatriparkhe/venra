@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VENRA — Digital Studio Page</title>
+  <link rel="icon" type="image/jpeg" href="/venra-logo.jpg" id="cmsFavicon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=18" />
+  <style>
+    .custom-page-main { padding: 48px 0 80px; min-height: 70vh; }
+    .custom-page-card {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1.5px solid var(--gold-border-strong);
+      border-radius: 24px;
+      padding: 2.2rem;
+      box-shadow: 0 22px 50px rgba(44, 26, 18, 0.1);
+    }
+    .custom-page-banner {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-border-strong);
+      margin-bottom: 1.6rem;
+      display: block;
+    }
+    .custom-page-body h3 {
+      font-size: 1.25rem;
+      color: var(--spotify-deep);
+      margin: 1.4rem 0 0.55rem;
+    }
+    .custom-page-body p { color: var(--choco-mid); margin-bottom: 0.9rem; font-size: 1rem; line-height: 1.68; }
+    .custom-page-body ul, .custom-page-body ol {
+      margin: 0 0 1.2rem 1.3rem;
+      display: grid;
+      gap: 0.45rem;
+      color: var(--choco-mid);
+    }
+    .custom-page-body ul { list-style: disc; }
+    .custom-page-body ol { list-style: decimal; }
+    .custom-page-cta { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    @media (max-width: 640px) {
+      .custom-page-card { padding: 1.4rem; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="brand-lockup" aria-label="VENRA Home">
+        <span class="brand-monogram">
+          <img src="/venra-logo.jpg" alt="VENRA Logo" class="brand-logo-img" id="pageLogoImg" />
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name" id="pageBrandName">VENRA</span>
+          <span class="brand-tagline" id="pageBrandSub">DIGITAL STUDIO</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="pageNav" aria-label="Page Navigation">
+        <a href="/">Home</a>
+        <a href="/#services">Services</a>
+        <a href="/#portfolio">Works</a>
+        <a href="/#pricing">Pricing</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/" class="btn btn-white btn-sm">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="custom-page-main">
+    <div class="container">
+      <article class="custom-page-card" id="pageArticle">
+        <span class="section-eyebrow">VENRA DIGITAL STUDIO</span>
+        <h1 class="section-title" id="pageTitle">Loading page...</h1>
+        <p class="hero-subtitle" id="pageSubtitle" style="margin-bottom:1.4rem;"></p>
+        <img id="pageBanner" class="custom-page-banner" alt="" hidden />
+        <div class="custom-page-body" id="pageBody"></div>
+        <div class="custom-page-cta" id="pageCtaWrap"></div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span id="pageCopyright">© 2026 VENRA Digital Studio</span>
+      <span><a href="/" style="color:inherit;text-decoration:underline;">Home</a> &nbsp;•&nbsp; <a href="/admin" style="color:inherit;text-decoration:underline;">Admin Login</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function resolveAsset(u) {
+        if (!u) return '';
+        if (/^https?:\/\//i.test(u) || u.startsWith('/')) return u;
+        return '/' + u.replace(/^\.?\//, '');
+      }
+
+      function renderMarkdownLite(text) {
+        const lines = String(text || '').split(/\r?\n/);
+        let html = '';
+        let listType = null;
+
+        function closeList() {
+          if (listType) {
+            html += `</${listType}>`;
+            listType = null;
+          }
+        }
+
+        lines.forEach((raw) => {
+          const line = raw.trim();
+          if (!line) {
+            closeList();
+            return;
+          }
+          if (line.startsWith('### ')) {
+            closeList();
+            html += `<h3>${esc(line.slice(4))}</h3>`;
+          } else if (line.startsWith('- ') || line.startsWith('* ')) {
+            if (listType !== 'ul') {
+              closeList();
+              listType = 'ul';
+              html += '<ul>';
+            }
+            html += `<li>${esc(line.slice(2))}</li>`;
+          } else if (/^\d+\.\s+/.test(line)) {
+            if (listType !== 'ol') {
+              closeList();
+              listType = 'ol';
+              html += '<ol>';
+            }
+            html += `<li>${esc(line.replace(/^\d+\.\s+/, ''))}</li>`;
+          } else {
+            closeList();
+            html += `<p>${esc(line)}</p>`;
+          }
+        });
+        closeList();
+        return html;
+      }
+
+      const pathParts = window.location.pathname.split('/').filter(Boolean);
+      const slug = decodeURIComponent(pathParts[pathParts.length - 1] || new URLSearchParams(window.location.search).get('slug') || '');
+
+      fetch('/api/content', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((data) => {
+          const s = data.settings || {};
+          if (s.brandName) document.getElementById('pageBrandName').textContent = s.brandName;
+          if (s.brandSub) document.getElementById('pageBrandSub').textContent = s.brandSub;
+          if (s.logoUrl) document.getElementById('pageLogoImg').src = resolveAsset(s.logoUrl);
+          if (s.copyrightText) document.getElementById('pageCopyright').textContent = s.copyrightText;
+
+          const nav = document.getElementById('pageNav');
+          const pages = Array.isArray(data.pages) ? data.pages : [];
+          pages.filter((p) => p.showInNavbar).forEach((p) => {
+            const a = document.createElement('a');
+            a.href = `/page/${encodeURIComponent(p.slug)}`;
+            a.textContent = p.navLabel || p.title;
+            nav.appendChild(a);
+          });
+
+          const page = pages.find((p) => p.slug === slug);
+          if (!page) {
+            document.title = 'Page Not Found — ' + (s.brandName || 'VENRA');
+            document.getElementById('pageTitle').textContent = 'Page Not Found';
+            document.getElementById('pageSubtitle').textContent = 'This page may have been unpublished or moved.';
+            document.getElementById('pageCtaWrap').innerHTML = '<a href="/" class="btn btn-spotify">Return to Homepage →</a>';
+            return;
+          }
+
+          document.title = `${page.title} — ${s.brandName || 'VENRA'}`;
+          document.getElementById('pageTitle').textContent = page.title;
+          document.getElementById('pageSubtitle').textContent = page.subtitle || '';
+
+          if (page.imageUrl) {
+            const banner = document.getElementById('pageBanner');
+            banner.src = resolveAsset(page.imageUrl);
+            banner.alt = page.title;
+            banner.hidden = false;
+          }
+
+          document.getElementById('pageBody').innerHTML = renderMarkdownLite(page.content);
+
+          const ctaWrap = document.getElementById('pageCtaWrap');
+          if (page.ctaText && page.ctaUrl) {
+            const isExt = /^https?:\/\//i.test(page.ctaUrl);
+            ctaWrap.innerHTML = `<a href="${esc(page.ctaUrl)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-spotify">${esc(page.ctaText)} →</a><a href="/" class="btn btn-white">Back to Home</a>`;
+          } else {
+            ctaWrap.innerHTML = '<a href="/" class="btn btn-white">← Back to Homepage</a>';
+          }
+        })
+        .catch(() => {
+          document.getElementById('pageTitle').textContent = 'Unable to load page';
+        });
+    })();
+  </script>
+</body>
+</html>

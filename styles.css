@@ -43,7 +43,7 @@ html {
   background: var(--cream);
   color: var(--choco);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -55,7 +55,7 @@ body {
     linear-gradient(180deg, #fcf8f0 0%, #f5ede0 60%, #faf5eb 100%);
   color: var(--choco);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -220,6 +220,7 @@ footer {
 
 .btn-spotify:hover {
   background: var(--spotify-deep);
+  border-color: var(--gold-border-strong);
   transform: translateY(-2px);
 }
 
@@ -255,8 +256,9 @@ footer {
   z-index: 50;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(250, 245, 235, 0.9);
-  border-bottom: 1.5px solid var(--gold-border);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(107, 29, 140, 0.14);
+  box-shadow: 0 4px 20px rgba(26, 18, 56, 0.04);
 }
 
 .nav-container {
@@ -1324,6 +1326,614 @@ footer {
   margin-bottom: 1.1rem;
 }
 
+/* Payment Terms Bar */
+.payment-terms-bar {
+  margin-top: 1.6rem;
+  padding: 0.9rem 1.3rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--gold-border-strong);
+  background: var(--white);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem 1.1rem;
+  font-size: 0.84rem;
+  color: var(--choco-mid);
+  text-align: center;
+}
+
+.payment-terms-bar strong {
+  color: var(--choco);
+}
+
+.terms-dot {
+  color: var(--spotify-deep);
+  font-weight: 800;
+}
+
+/* Compact About, Mission/Vision & 4-Step Process */
+.about-band {
+  padding-top: 2rem;
+  padding-bottom: 2.6rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+.about-card,
+.process-card {
+  background: var(--white);
+  border: 1.5px solid var(--gold-border-strong);
+  border-radius: 22px;
+  padding: 1.9rem;
+  box-shadow: 0 16px 36px rgba(44, 26, 18, 0.06);
+}
+
+.about-title {
+  margin-top: 0.45rem;
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+}
+
+.about-desc {
+  margin-top: 0.7rem;
+  color: var(--choco-mid);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.mission-vision-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.15rem;
+}
+
+.mv-box {
+  background: var(--cream-bg);
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+
+.mv-box strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--spotify-deep);
+  margin-bottom: 0.3rem;
+}
+
+.mv-box p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--choco-mid);
+  line-height: 1.5;
+}
+
+.why-venra-list {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--choco);
+}
+
+.why-venra-list li::before {
+  content: "✓";
+  color: var(--spotify-deep);
+  font-weight: 800;
+  margin-right: 0.55rem;
+}
+
+.process-heading {
+  margin: 0.45rem 0 1rem;
+  font-size: 1.25rem;
+  color: var(--choco);
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.steps-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--choco);
+  border: 1.5px solid var(--gold-border-strong);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.steps-list strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--choco);
+  margin-bottom: 0.15rem;
+}
+
+.steps-list p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--choco-mid);
+  line-height: 1.48;
+}
+
+/* Compact FAQ Accordion */
+.faq-section {
+  padding-top: 1.5rem;
+  padding-bottom: 3.4rem;
+}
+
+.faq-list {
+  max-width: 820px;
+  margin: 1.5rem auto 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1.5px solid var(--gold-border-strong);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.faq-q {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.95rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--choco);
+  cursor: pointer;
+}
+
+.faq-icon {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--spotify-deep);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  display: none;
+  padding: 0 1.2rem 1rem;
+  color: var(--choco-mid);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.faq-item.is-open .faq-a {
+  display: block;
+}
+
+/* Hidden honeypot field */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .mission-vision-row {
+    grid-template-columns: 1fr;
+  }
+  .about-card,
+  .process-card {
+    padding: 1.25rem;
+  }
+  .terms-dot {
+    display: none;
+  }
+  .payment-terms-bar {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+/* ==========================================================================
+   Original Cream, Chocolate Brown, Spotify Green, White & Gold Borders Theme
+   ========================================================================== */
+
+body {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(29, 185, 84, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 15%, rgba(74, 48, 35, 0.07), transparent 42%),
+    linear-gradient(180deg, #fcf8f0 0%, #f5ede0 60%, #faf5eb 100%);
+}
+
+.site-header {
+  background: rgba(250, 245, 235, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid var(--gold-border);
+  box-shadow: 0 4px 18px rgba(44, 26, 18, 0.04);
+}
+
+.site-header .brand-name { color: var(--choco); }
+.site-header .brand-tagline { color: var(--spotify-deep); }
+.site-header .brand-monogram {
+  border-color: var(--gold-border-strong);
+  box-shadow: 0 4px 12px rgba(44, 26, 18, 0.08);
+}
+.site-header .nav-links a { color: var(--choco-mid); }
+.site-header .nav-links a:hover { color: var(--spotify-deep); }
+
+.site-header .btn-white {
+  background: var(--white);
+  color: var(--choco);
+  border-color: var(--gold-border-strong);
+}
+.site-header .btn-white:hover {
+  background: var(--cream-soft);
+}
+
+.site-header .btn-spotify {
+  background: var(--spotify);
+  color: var(--white);
+  border-color: var(--gold-border-strong);
+  box-shadow: 0 10px 24px rgba(29, 185, 84, 0.24);
+}
+.site-header .btn-spotify:hover {
+  background: var(--spotify-deep);
+}
+
+.site-header .mobile-menu-btn {
+  background: var(--white);
+  border-color: var(--gold-border-strong);
+}
+.site-header .mobile-menu-btn span { background: var(--choco); }
+
+.mobile-drawer {
+  background: rgba(250, 245, 235, 0.98);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--gold-border);
+}
+.mobile-drawer a {
+  color: var(--choco);
+  border-bottom-color: var(--gold-border);
+}
+
+/* Hero Accents */
+.hero-ticker {
+  background: var(--choco-deep);
+  border-top: 1.5px solid var(--gold-border-strong);
+  border-bottom: 1.5px solid var(--gold-border-strong);
+}
+
+.hero-underline {
+  color: var(--spotify-deep);
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+.hero-underline::after {
+  background: linear-gradient(90deg, var(--spotify), var(--spotify-bright)) !important;
+}
+
+.hero-back-card {
+  background: var(--cream-soft);
+  border: 1.5px solid var(--gold-border-strong);
+}
+
+.hero-float-card {
+  background: var(--choco);
+  color: var(--white);
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: 0 18px 36px rgba(44, 26, 18, 0.24);
+}
+
+.hero-float-card strong { color: var(--white); }
+.hero-float-card small { color: var(--cream-soft); }
+.float-badge-tag {
+  background: rgba(29, 185, 84, 0.22);
+  color: var(--spotify-bright);
+}
+
+.hero-trust-row,
+.hero-float-pill {
+  background: var(--white);
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: 0 12px 28px rgba(44, 26, 18, 0.08);
+}
+
+.trust-stat strong {
+  color: var(--choco);
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+/* Clean White + Cream + Gold Border Service Cards */
+#servicesGrid .service-card {
+  background: var(--white);
+  border: 1.5px solid var(--gold-border-strong);
+  border-radius: 18px;
+  color: var(--choco);
+  box-shadow: 0 12px 28px rgba(44, 26, 18, 0.06);
+}
+
+#servicesGrid .service-card:hover {
+  border-color: var(--spotify);
+  box-shadow: 0 20px 42px rgba(44, 26, 18, 0.12);
+}
+
+#servicesGrid .service-card::before,
+#servicesGrid .service-card::after {
+  display: none;
+}
+
+#servicesGrid .service-card h3 { color: var(--choco); }
+#servicesGrid .service-card .price-tag strong { color: var(--choco); }
+#servicesGrid .service-card .price-tag small { color: var(--choco-muted); }
+#servicesGrid .service-card .service-list li { color: var(--choco-mid); }
+#servicesGrid .service-card .service-list li::before { background: var(--spotify); }
+
+#servicesGrid .service-card .service-icon-box {
+  background: var(--spotify-tint);
+  border: 1px solid var(--gold-border-strong);
+  color: var(--spotify-deep);
+}
+
+#servicesGrid .service-card .service-badge {
+  background: var(--cream);
+  border: 1px solid var(--gold-border-strong);
+  color: var(--choco-mid);
+}
+
+#servicesGrid .service-card .card-footer {
+  border-top: 1px solid var(--gold-border);
+  padding-top: 0.95rem;
+}
+
+#servicesGrid .service-card .btn-outline-green {
+  background: var(--spotify-tint);
+  color: var(--spotify-deep);
+  border: 1.5px solid var(--gold-border-strong);
+}
+#servicesGrid .service-card .btn-outline-green:hover {
+  background: var(--spotify);
+  color: var(--white);
+  border-color: var(--gold-border-strong);
+}
+
+#servicesGrid .service-card .btn-spotify {
+  background: var(--spotify);
+  color: var(--white);
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: none;
+}
+#servicesGrid .service-card .btn-spotify:hover {
+  background: var(--spotify-deep);
+}
+
+#servicesGrid .service-card.service-card-full .maint-footer {
+  border-top: 0;
+}
+
+/* Chocolate Brown Portfolio Band */
+.portfolio-band {
+  background: linear-gradient(155deg, #21130d 0%, #2c1a12 60%, #1c100b 100%);
+  border-top: 1.5px solid var(--gold-border-strong);
+  border-bottom: 1.5px solid var(--gold-border-strong);
+}
+
+.portfolio-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid var(--gold-border);
+  backdrop-filter: none;
+}
+.portfolio-card:hover {
+  border-color: var(--gold-border-strong);
+}
+
+.portfolio-card .portfolio-info h4 { color: var(--white); }
+.portfolio-card .portfolio-info p { color: var(--cream-soft); }
+
+.portfolio-band .filter-btn {
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--gold-border);
+}
+.portfolio-band .filter-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.portfolio-cat {
+  background: var(--spotify);
+  color: var(--white);
+  border-color: var(--gold-border-strong);
+}
+
+.filter-btn.active,
+.switcher-btn.active,
+.pricing-mode-btn.active,
+.currency-btn.active {
+  background: var(--spotify);
+  color: var(--white);
+  border-color: var(--gold-border-strong);
+}
+
+.portfolio-band .filter-btn.active {
+  background: var(--spotify);
+  color: var(--white);
+  border-color: var(--gold-border-strong);
+}
+
+/* Light Cards (Pricing, About, Process, FAQ, Terms, Custom Pages) */
+.about-card,
+.process-card,
+.faq-item,
+.pricing-card:not(.pricing-featured),
+.estimator-box,
+.payment-terms-bar,
+.custom-page-card {
+  background: var(--white);
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: 0 14px 32px rgba(44, 26, 18, 0.07);
+}
+
+.mv-box {
+  background: var(--cream);
+  border: 1px solid var(--gold-border-strong);
+}
+
+.pricing-card.pricing-featured {
+  background: linear-gradient(155deg, #2c1a12 0%, #21130d 100%);
+  color: var(--white);
+  border: 2px solid var(--gold-border-strong);
+  box-shadow: 0 22px 46px rgba(44, 26, 18, 0.24);
+}
+
+.pricing-card.pricing-featured h3,
+.pricing-card.pricing-featured .amount {
+  color: var(--white);
+}
+
+.pricing-card.pricing-featured .period,
+.pricing-card.pricing-featured .usd-equiv,
+.pricing-card.pricing-featured .plan-features li {
+  color: var(--cream-soft);
+}
+
+.pricing-card.pricing-featured .plan-badge {
+  background: rgba(29, 185, 84, 0.20);
+  color: var(--spotify-bright);
+  border-color: var(--gold-border-strong);
+}
+
+.pricing-card.pricing-featured .featured-ribbon {
+  background: var(--spotify);
+  color: var(--white);
+}
+
+.pricing-card.pricing-featured .btn-spotify {
+  background: var(--spotify);
+  color: var(--white);
+  border-color: var(--gold-border-strong);
+  box-shadow: none;
+}
+.pricing-card.pricing-featured .btn-spotify:hover {
+  background: var(--spotify-deep);
+}
+
+.estimator-right {
+  background: var(--choco);
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: 0 18px 38px rgba(44, 26, 18, 0.20);
+}
+
+.estimator-right .est-alt-currency {
+  color: var(--spotify-bright);
+}
+
+.estimator-right .btn-spotify {
+  background: var(--spotify);
+  border-color: var(--gold-border-strong);
+  color: var(--white);
+}
+.estimator-right .btn-spotify:hover {
+  background: var(--spotify-deep);
+}
+
+.est-check input:checked + span,
+.est-check:has(input:checked) {
+  border-color: var(--spotify);
+  background: var(--spotify-tint);
+  color: var(--spotify-deep);
+}
+
+/* Chocolate Brown Step Badges with Gold Borders */
+.steps-list li .step-num {
+  background: var(--choco);
+  border-color: var(--gold-border-strong);
+  color: var(--white);
+}
+
+/* Chocolate Brown Footer */
+.site-footer {
+  background: var(--choco-deep);
+  border-top: 1.5px solid var(--gold-border-strong);
+}
+
+.footer-row {
+  border-bottom-color: var(--gold-border);
+}
+
+#footerAdminLink {
+  border-color: var(--gold-border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+}
+#footerAdminLink:hover {
+  background: rgba(29, 185, 84, 0.18);
+  color: var(--white);
+}
+
+.back-to-top {
+  background: var(--choco);
+  border: 1.5px solid var(--gold-border-strong);
+  color: var(--white);
+}
+.back-to-top:hover {
+  background: var(--spotify);
+}
+
 /* ==========================================================================
    Compact Footer
    ========================================================================== */
@@ -1332,7 +1942,7 @@ footer {
   border-top: 1.5px solid var(--gold-border-strong);
   background: var(--choco-deep);
   color: var(--cream);
-  padding: 2.4rem 0 1.5rem;
+  padding: 2.4rem 0 3.6rem;
 }
 
 .footer-row {
@@ -1355,6 +1965,19 @@ footer {
 
 .footer-links-inline a:hover {
   color: var(--spotify-bright);
+}
+
+#footerAdminLink {
+  padding: 0.16rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border-strong);
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#footerAdminLink:hover {
+  background: rgba(29, 185, 84, 0.18);
+  color: var(--white);
 }
 
 .footer-cta-group {

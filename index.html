@@ -5,10 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VENRA — Digital Studio | Web, App, UI/UX, Graphics &amp; E-Books</title>
   <meta name="description" content="VENRA is a digital freelancing studio crafting Web Development, Mobile Apps, UI/UX Design, Graphics Designing, and Digital E-Books for Students and Professionals." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2C1A12" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VENRA — Digital Studio | Web, App, UI/UX, Graphics &amp; E-Books" />
+  <meta property="og:description" content="Launch-ready Websites, Portfolio Sites, Landing Pages, Apps, UI/UX, Graphic Designing, E-Books, Social Media, Business Automation &amp; Maintenance." />
+  <meta property="og:image" content="hero-studio.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VENRA — Digital Studio" />
+  <meta name="twitter:description" content="Web, App, UI/UX, Graphic Designing &amp; Digital E-Books for Students and Professionals." />
+  <link rel="icon" type="image/jpeg" href="venra-logo.jpg" id="cmsFavicon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <!-- Hidden SVG Sprite Icons -->
@@ -64,15 +74,15 @@
     <div class="container nav-container">
       <button type="button" class="brand-lockup brand-trigger" data-open-logo-modal aria-label="View VENRA Brand Logo">
         <span class="brand-monogram">
-          <img src="venra-logo.jpg" alt="VENRA Logo" class="brand-logo-img" />
+          <img src="venra-logo.jpg" alt="VENRA Logo" class="brand-logo-img" id="cmsHeaderLogoImg" />
         </span>
         <span class="brand-wordmark">
-          <span class="brand-name">VENRA</span>
-          <span class="brand-tagline">DIGITAL STUDIO</span>
+          <span class="brand-name" id="cmsHeaderBrandName">VENRA</span>
+          <span class="brand-tagline" id="cmsHeaderBrandSub">DIGITAL STUDIO</span>
         </span>
       </button>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
+      <nav class="nav-links" id="primaryNav" aria-label="Primary Navigation">
         <a href="#services">Services</a>
         <a href="#portfolio">Works</a>
         <a href="#pricing">Pricing</a>
@@ -82,10 +92,10 @@
       <div class="nav-actions">
         <button class="btn btn-white btn-sm" data-open-brief="student" type="button">
           <svg class="btn-icon"><use href="#icon-cap"/></svg>
-          <span>Student</span>
+          <span id="cmsHeaderStudentBtn">Student</span>
         </button>
         <button class="btn btn-spotify btn-sm" data-open-brief="pro" type="button">
-          <span>Start Project →</span>
+          <span id="cmsHeaderProBtn">Start Project →</span>
         </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" type="button">
           <span></span><span></span><span></span>
@@ -121,30 +131,30 @@
 
             <div class="eyebrow-pill">
               <span class="pulse-dot"></span>
-              <span>48H KICKOFF • OPEN FOR PROJECTS</span>
+              <span id="cmsHeroEyebrow">48H KICKOFF • OPEN FOR PROJECTS</span>
             </div>
           </div>
 
-          <h1 class="hero-title">
+          <h1 class="hero-title" id="cmsHeroTitle">
             Design &amp; Code <span class="green-accent hero-underline">Built to Win</span> Clients.
           </h1>
 
-          <p class="hero-subtitle">
+          <p class="hero-subtitle" id="cmsHeroSubtitle">
             <strong>VENRA</strong> crafts launch-ready <strong>Websites, Landing Pages &amp; Portfolios</strong>, <strong>Apps</strong>,
             <strong>UI/UX</strong>, <strong>Graphic Designing</strong>, <strong>E-Books</strong>, <strong>Social Media</strong>, <strong>Business Automation</strong> &amp; <strong>Maintenance</strong>.
           </p>
 
           <div class="hero-cta-row">
             <button class="btn btn-spotify btn-lg btn-shine" data-open-brief="pro" type="button">
-              <span>Start a Project →</span>
+              <span id="cmsHeroPrimaryCta">Start a Project →</span>
             </button>
             <a href="#portfolio" class="btn btn-white btn-lg">
-              <span>See Created Works</span>
+              <span id="cmsHeroSecondaryCta">See Created Works</span>
             </a>
           </div>
 
           <!-- Quick-Select Service Pills -->
-          <div class="hero-quick-services" aria-label="Quick Book Services">
+          <div class="hero-quick-services" id="heroQuickServices" aria-label="Quick Book Services">
             <button type="button" class="quick-pill" data-book-service="Web Development">Web <span>₹5,999+</span></button>
             <button type="button" class="quick-pill" data-book-service="Portfolio Website">Portfolio <span>₹2,499+</span></button>
             <button type="button" class="quick-pill" data-book-service="Landing Page">Landing Page <span>₹2,999+</span></button>
@@ -154,7 +164,7 @@
           </div>
 
           <!-- Client Trust Strip -->
-          <div class="hero-trust-row">
+          <div class="hero-trust-row" id="heroTrustRow">
             <div class="trust-stat">
               <strong>240+</strong>
               <span>Projects Shipped</span>
@@ -177,19 +187,19 @@
             <div class="hero-frame-wrap">
               <div class="hero-back-card" aria-hidden="true"></div>
               <div class="hero-frame tilt-card">
-                <img src="hero-studio.jpg?v=4" alt="Roast and Craft E-Commerce Website and Mobile Checkout Created by VENRA" class="hero-main-img" />
+                <img src="hero-studio.jpg?v=4" alt="Roast and Craft E-Commerce Website and Mobile Checkout Created by VENRA" class="hero-main-img" id="cmsHeroImg" />
               </div>
             </div>
 
             <div class="hero-float-pill float-top-right">
               <span class="pulse-dot"></span>
-              <span><strong>48h</strong> Concept Preview</span>
+              <span id="cmsHeroFloatPill"><strong>48h</strong> Concept Preview</span>
             </div>
 
             <div class="hero-float-card float-bottom-left">
-              <span class="float-badge-tag">VENRA ATELIER</span>
-              <strong>100% Custom Client Craft</strong>
-              <small>Students &amp; Brands Worldwide</small>
+              <span class="float-badge-tag" id="cmsHeroFloatTag">VENRA ATELIER</span>
+              <strong id="cmsHeroFloatTitle">100% Custom Client Craft</strong>
+              <small id="cmsHeroFloatSub">Students &amp; Brands Worldwide</small>
             </div>
           </div>
         </div>
@@ -226,8 +236,8 @@
     <section class="section" id="services">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-eyebrow">ALL 10 STUDIO SERVICES</span>
-          <h2 class="section-title">Complete Digital Craft for <span class="green-accent">Students &amp; Pros</span></h2>
+          <span class="section-eyebrow" id="cmsServicesEyebrow">ALL 10 STUDIO SERVICES</span>
+          <h2 class="section-title" id="cmsServicesTitle">Complete Digital Craft for <span class="green-accent">Students &amp; Pros</span></h2>
 
           <div class="controls-bar">
             <div class="audience-switcher" role="tablist" aria-label="Audience Mode">
@@ -516,8 +526,8 @@
       <div class="container">
         <div class="portfolio-head reveal">
           <div>
-            <span class="section-eyebrow eyebrow-dark">CREATED WORKS</span>
-            <h2 class="section-title title-on-dark">Projects Built by <span class="green-bright">VENRA</span></h2>
+            <span class="section-eyebrow eyebrow-dark" id="cmsPortfolioEyebrow">CREATED WORKS</span>
+            <h2 class="section-title title-on-dark" id="cmsPortfolioTitle">Projects Built by <span class="green-bright">VENRA</span></h2>
           </div>
 
           <div class="portfolio-filters" role="group" aria-label="Portfolio Filter">
@@ -581,9 +591,9 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-eyebrow">TRANSPARENT PRICING</span>
-          <h2 class="section-title">Simple Plans, <span class="green-accent">Flexible by Scope</span></h2>
-          <p class="section-desc">
+          <span class="section-eyebrow" id="cmsPricingEyebrow">TRANSPARENT PRICING</span>
+          <h2 class="section-title" id="cmsPricingTitle">Simple Plans, <span class="green-accent">Flexible by Scope</span></h2>
+          <p class="section-desc" id="cmsPricingDesc">
             Students: up to ₹10k–₹15k • Professionals: up to ₹20k–₹25k. Final pricing adjusts based on your exact requirements.
           </p>
 
@@ -699,6 +709,144 @@
             <button class="btn btn-spotify btn-full" id="estLockBtn" type="button">Send Estimate to venradigital@gmail.com →</button>
           </div>
         </div>
+
+        <!-- Transparent Payment Terms Strip -->
+        <div class="payment-terms-bar reveal" aria-label="Payment and Project Terms">
+          <span><strong>50% / 50%</strong> Milestone Payment</span>
+          <span class="terms-dot">•</span>
+          <span><strong>2–4 Revisions</strong> Included</span>
+          <span class="terms-dot">•</span>
+          <span><strong>Zero Hidden Costs</strong> — Quoted Upfront</span>
+          <span class="terms-dot">•</span>
+          <span><strong>Full Source Files</strong> at Handover</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact About, Mission/Vision & How We Work -->
+    <section class="section about-band" id="about">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="about-card">
+            <span class="section-eyebrow">ABOUT VENRA</span>
+            <h2 class="section-title about-title">Built for Clear Scope, <span class="green-accent">Quality &amp; Speed</span></h2>
+            <p class="about-desc">
+              VENRA Digital Studio partners with students, creators, and growing businesses to ship clean websites, apps, branding, e-books, and automation without agency bloat or hidden fees.
+            </p>
+            <div class="mission-vision-row">
+              <div class="mv-box">
+                <strong>Mission</strong>
+                <p>Deliver reliable, modern digital work at honest INR &amp; USD rates tailored to each project's real scope.</p>
+              </div>
+              <div class="mv-box">
+                <strong>Vision</strong>
+                <p>Be the go-to independent studio for standout student portfolios and high-converting business launches.</p>
+              </div>
+            </div>
+            <ul class="why-venra-list">
+              <li>48-hour concept preview before full build</li>
+              <li>Clear deliverables, timelines &amp; revision counts</li>
+              <li>Direct email support &amp; optional monthly care plans</li>
+            </ul>
+          </div>
+
+          <div class="process-card">
+            <span class="section-eyebrow">HOW WE WORK</span>
+            <h3 class="process-heading">4 Simple Steps to Launch</h3>
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">01</span>
+                <div>
+                  <strong>Share Your Brief</strong>
+                  <p>Pick your service, Student or Pro track, and target deadline in under 2 minutes.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div>
+                  <strong>Quote &amp; 48h Preview</strong>
+                  <p>Receive an upfront INR/USD quote and an early visual preview to lock direction.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div>
+                  <strong>Build &amp; Revise</strong>
+                  <p>Milestone updates with included revisions until design and code feel right.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">04</span>
+                <div>
+                  <strong>Handover &amp; Care</strong>
+                  <p>Full source files delivered cleanly, plus optional Website Maintenance anytime.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact FAQ Accordion -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">QUICK ANSWERS</span>
+          <h2 class="section-title">Frequently Asked <span class="green-accent">Questions</span></h2>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>How do payment terms work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Projects start with 50% upfront to begin the 48-hour concept preview, and the remaining 50% is due at final handover once you approve the deliverables.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can pricing change based on my requirements?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. Starting prices cover standard scope. Extra pages, custom integrations, or express timelines are quoted transparently before work starts — no hidden charges.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How many revisions are included?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Essential plans include 2 revisions and Signature/Full Suite bundles include 4 revisions. Additional revisions or scope changes are quoted clearly upfront.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Do I receive source files and ownership?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. After final payment, you receive all final source files, exports, and project assets ready for hosting, publishing, or future updates.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Do you offer support after launch?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. Full VENRA Suite includes 30-day post-launch care, and we offer affordable monthly Website Maintenance plans starting at ₹1,499/mo for ongoing updates and backups.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -708,33 +856,34 @@
     <div class="container footer-row">
       <button type="button" class="brand-lockup brand-trigger" data-open-logo-modal aria-label="View VENRA Brand Logo">
         <span class="brand-monogram">
-          <img src="venra-logo.jpg" alt="VENRA Logo" class="brand-logo-img" />
+          <img src="venra-logo.jpg" alt="VENRA Logo" class="brand-logo-img" id="cmsFooterLogoImg" />
         </span>
         <span class="brand-wordmark">
-          <span class="brand-name brand-name-footer">VENRA</span>
-          <span class="brand-tagline tagline-on-dark">DIGITAL STUDIO</span>
+          <span class="brand-name brand-name-footer" id="cmsFooterBrandName">VENRA</span>
+          <span class="brand-tagline tagline-on-dark" id="cmsFooterBrandSub">DIGITAL STUDIO</span>
         </span>
       </button>
 
-      <div class="footer-links-inline">
+      <div class="footer-links-inline" id="footerLinks">
         <a href="#services">Services</a>
         <a href="#portfolio">Works</a>
         <a href="#pricing">Pricing</a>
-        <a href="mailto:venradigital@gmail.com">venradigital@gmail.com</a>
+        <a href="mailto:venradigital@gmail.com" id="cmsFooterEmailLink">venradigital@gmail.com</a>
+        <a href="/admin" id="footerAdminLink">Admin Login</a>
       </div>
 
       <div class="footer-cta-group">
-        <a href="mailto:venradigital@gmail.com" class="btn btn-white btn-sm">
+        <a href="mailto:venradigital@gmail.com" class="btn btn-white btn-sm" id="cmsFooterEmailCta">
           <svg class="btn-icon"><use href="#icon-mail"/></svg>
-          <span>venradigital@gmail.com</span>
+          <span id="cmsFooterEmailCtaText">venradigital@gmail.com</span>
         </a>
         <button class="btn btn-spotify btn-sm" data-open-brief="pro" type="button">Start Brief →</button>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <span>© 2026 VENRA Digital Studio</span>
-      <span>Web • Portfolio • Landing Page • App • UI/UX • Graphic • E-Book • Social • Automation • Maintenance</span>
+      <span id="cmsFooterCopyright">© 2026 VENRA Digital Studio</span>
+      <span id="cmsFooterDisciplines">Web • Portfolio • Landing Page • App • UI/UX • Graphic • E-Book • Social • Automation • Maintenance</span>
     </div>
   </footer>
 
@@ -743,7 +892,7 @@
     <div class="modal-card modal-logo" role="dialog" aria-modal="true" aria-labelledby="logoModalTitle">
       <button class="modal-close" id="logoModalClose" aria-label="Close logo view" type="button">✕</button>
       <div class="logo-modal-stage">
-        <img src="venra-logo.jpg" alt="VENRA Brand Logo" class="logo-modal-img" />
+        <img src="venra-logo.jpg" alt="VENRA Brand Logo" class="logo-modal-img" id="cmsModalLogoImg" />
       </div>
       <div class="logo-modal-info">
         <span class="section-eyebrow">BRAND MARK</span>
@@ -783,6 +932,8 @@
       </div>
 
       <form id="briefForm" class="brief-form" action="https://formsubmit.co/venradigital@gmail.com" method="POST">
+        <!-- Spam protection honeypot (hidden from real visitors) -->
+        <input type="text" name="_gotcha" id="clientGotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="form-row">
           <div class="form-group">
             <label for="clientName">Your Name *</label>
@@ -849,6 +1000,6 @@
   </div>
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>

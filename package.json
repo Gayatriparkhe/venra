@@ -1,0 +1,12 @@
+{
+  "name": "venra-studio-cms",
+  "version": "1.0.0",
+  "description": "VENRA Digital Studio website with dynamic CMS & Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
